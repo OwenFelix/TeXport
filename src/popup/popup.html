@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TeXport</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="mark" src="../../images/texport-128.png" width="38" height="38" alt="">
+        <div>
+          <h1>TeXport</h1>
+          <p>Overleaf project exports</p>
+        </div>
+        <details class="settings">
+          <summary aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
+          <div class="settings-panel">
+            <label for="theme">Appearance</label>
+            <select id="theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">Match system</option>
+            </select>
+            <label class="settings-option"><input id="compact-popup" type="checkbox"> Compact layout</label>
+            <fieldset id="download-formats">
+              <legend>Formats for Download all</legend>
+              <label class="settings-option"><input type="checkbox" value="zip" checked> Source ZIP</label>
+              <label class="settings-option"><input type="checkbox" value="pdf" checked> PDF</label>
+              <label class="settings-option"><input type="checkbox" value="docx" checked> Word</label>
+              <label class="settings-option"><input type="checkbox" value="md" checked> Markdown</label>
+              <label class="settings-option"><input type="checkbox" value="html" checked> HTML</label>
+            </fieldset>
+          </div>
+        </details>
+      </header>
+
+      <section class="project" aria-label="Current project">
+        <span class="eyebrow">CURRENT PROJECT</span>
+        <strong id="project-name">Checking tab…</strong>
+        <span class="project-id"><span class="project-id-label">Overleaf project ID</span> <span id="project-id"></span></span>
+      </section>
+
+      <div class="actions">
+        <button id="download-source" disabled>
+          <span class="file-icon" aria-hidden="true">TEX</span>
+          <span><strong>Download source</strong><small>Main LaTeX file · .tex</small></span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+        <button id="download-pdf" disabled>
+          <span class="file-icon pdf" aria-hidden="true">PDF</span>
+          <span><strong>Download PDF</strong><small>Latest compiled output · .pdf</small></span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+        <button id="export-docx" disabled>
+          <span class="file-icon docx" aria-hidden="true">DOCX</span>
+          <span><strong>Export Word</strong><small>Editable document · .docx</small></span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+        <button id="export-md" disabled>
+          <span class="file-icon md" aria-hidden="true">MD</span>
+          <span><strong>Export Markdown</strong><small>Plain text document · .md</small></span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+        <button id="export-html" disabled>
+          <span class="file-icon html" aria-hidden="true">HTML</span>
+          <span><strong>Export HTML</strong><small>Standalone web page · .html</small></span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+        <div class="preview-controls">
+          <label for="preview-format">Preview format</label>
+          <select id="preview-format">
+            <option value="html">HTML</option>
+            <option value="md">Markdown</option>
+            <option value="docx">Word</option>
+          </select>
+          <button id="preview-export" class="all" disabled>Preview file</button>
+        </div>
+        <div class="archive-controls">
+          <label for="project-archive-format">Download as</label>
+          <select id="project-archive-format" disabled>
+            <option value="separate">Separate files</option>
+            <option value="zip">ZIP archive (.zip)</option>
+            <option value="tar">TAR archive (.tar)</option>
+            <option value="tar.gz">Gzip-compressed TAR (.tar.gz)</option>
+          </select>
+        </div>
+        <button id="download-all" class="all" disabled>Download all · Source ZIP, PDF, Word, Markdown, HTML</button>
+      </div>
+
+      <div id="bulk-actions" hidden>
+        <label for="archive-format">Archive format</label>
+        <select id="archive-format">
+          <option value="zip">ZIP (.zip)</option>
+          <option value="tar">TAR (.tar)</option>
+          <option value="tar.gz">Gzip-compressed TAR (.tar.gz)</option>
+        </select>
+        <button id="download-projects" class="all" disabled>Choose projects</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="settings.js"></script>
+    <script src="project.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

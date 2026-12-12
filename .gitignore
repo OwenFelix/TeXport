@@ -1,0 +1,38 @@
+# Browser extension packages and generated archives
+*.zip
+*.xpi
+*.crx
+*.docx
+*.tar
+*.tar.gz
+*.tgz
+
+# Dependencies and local build output
+node_modules/
+dist/
+build/
+
+# Logs and test artifacts
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local credentials, tool configuration, and browser profiles
+.env
+.env.*
+.aws/
+.agents/
+.codex/
+.web-ext/
+web-ext-artifacts/
+*.pem
+*.key
+*.p12
+*.pfx
